@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Travaé</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home'); return false;" class="nav-link">Home</a></li>
+    <li><a href="#" onclick="showPage('explore'); return false;" class="nav-link">Explore</a></li>
+    <li><a href="#" onclick="showPage('safety'); return false;" class="nav-link">Safety Tips</a></li>
+    <li><a href="#" onclick="showPage('destinations'); return false;" class="nav-link">Destinations</a></li>
+    <li><a href="#" onclick="showPage('companions'); return false;" class="nav-link">Companions</a></li>    <li><a href="#" onclick="showPage('profile'); return false;" class="nav-link">👤 Profile</a></li>  </ul>
+  <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+</nav>
+
+<!-- LOGIN PAGE (First Page) -->
+<div id="login" class="page active">
+  <div class="login-page">
+    <div class="login-container">
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to your Travae account</p>
+      
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">📧 Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">🔐 Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+
+      <div class="login-footer">
+        <p>New traveler? <a onclick="showPage('signup'); return false;">Create an account</a></p>
+        <p><a onclick="showPage('home'); return false;">Continue as Guest</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="signup" class="page">
+  <div class="login-page">
+    <div class="login-container">
+      <h1>Join Travae</h1>
+      <p class="subtitle">Create your account to start exploring</p>
+      
+      <form onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="fullname">👤 Full Name</label>
+          <input type="text" id="fullname" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">📧 Email Address</label>
+          <input type="email" id="signup-email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">🔐 Password</label>
+          <input type="password" id="signup-password" placeholder="Create password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">🔐 Confirm Password</label>
+          <input type="password" id="confirm-password" placeholder="Confirm password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Create Account</button>
+      </form>
+
+      <div class="login-footer">
+        <p>Already have an account? <a onclick="showPage('login'); return false;">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE/PERSONAL DETAILS PAGE -->
+<div id="profile" class="page">
+  <div class="profile-page">
+    <div class="profile-header">
+      <h1>👤 My Profile</h1>
+      <p>Manage your travel companion profile</p>
+    </div>
+
+    <div class="profile-container">
+      <div class="profile-section">
+        <h2>🧑 Personal Information</h2>
+        <form class="profile-form" onsubmit="saveProfile(event)">
+          <input type="text" class="profile-input" placeholder="First Name" value="John">
+          <input type="text" class="profile-input" placeholder="Last Name" value="Traveler">
+          <input type="email" class="profile-input" placeholder="Email Address" value="john@example.com">
+          <input type="tel" class="profile-input" placeholder="Phone Number" value="+1 (555) 123-4567">
+          <input type="date" class="profile-input" placeholder="Date of Birth">
+          <input type="text" class="profile-input" placeholder="Nationality" value="USA">
+          
+          <div style="grid-column: 1 / -1;">
+            <textarea class="profile-input" placeholder="About You" rows="4" style="resize: none;">I love traveling, meeting new people, and exploring hidden gems around the world!</textarea>
+          </div>
+
+          <div class="profile-buttons" style="grid-column: 1 / -1;">
+            <button type="submit" class="save-btn">💾 Save Changes</button>
+            <button type="button" class="logout-btn" onclick="handleLogout()">🚪 Logout</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="profile-section">
+        <h2>🎯 Travel Preferences</h2>
+        <form class="profile-form">
+          <input type="text" class="profile-input" placeholder="Home Country" value="USA">
+          <input type="text" class="profile-input" placeholder="Favorite Destination" value="Europe">
+          <input type="text" class="profile-input" placeholder="Travel Style" value="Adventure & Culture">
+          <input type="text" class="profile-input" placeholder="Languages Spoken" value="English, Spanish">
+        </form>
+      </div>
+
+      <div class="profile-section">
+        <h2>🔒 Privacy & Security</h2>
+        <form class="profile-form">
+          <div style="grid-column: 1 / -1;">
+            <label style="display: flex; align-items: center; gap: 10px; color: var(--text-light); cursor: pointer;">
+              <input type="checkbox" checked style="width: 18px; height: 18px;">
+              <span>Allow other travelers to contact me</span>
+            </label>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="display: flex; align-items: center; gap: 10px; color: var(--text-light); cursor: pointer;">
+              <input type="checkbox" checked style="width: 18px; height: 18px;">
+              <span>Share my travel statistics</span>
+            </label>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="display: flex; align-items: center; gap: 10px; color: var(--text-light); cursor: pointer;">
+              <input type="checkbox" checked style="width: 18px; height: 18px;">
+              <span>Receive travel recommendations</span>
+            </label>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="home" class="page active">
+  <section class="hero" style="background: linear-gradient(135deg, rgba(30,20,10,0.85), rgba(60,40,20,0.85)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop'); background-size: cover; background-position: center;">
+    <div class="hero-content">
+      <h1 class="hero-title">Journey Together, Explore Safely</h1>
+      <p class="hero-subtitle">Connect with verified companions and discover hidden gems across the globe</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" onclick="showPage('companions')">🔍 Find Companion</button>
+        <button class="btn btn-secondary" onclick="showPage('explore')">📍 Explore Destinations</button>
+      </div>
+    </div>
+  </section>
+
+<section class="steps-section">
+  <h2>How It Works</h2>
+  <div class="steps-container">
+    <div class="step-card">
+      <div class="step-icon">👤</div>
+      <h3>Create Profile</h3>
+      <p>Share your travel interests and preferences</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🤝</div>
+      <h3>Find Companions</h3>
+      <p>Match with verified travelers and locals</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🗺️</div>
+      <h3>Explore Together</h3>
+      <p>Plan amazing journeys with trusted friends</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">⭐</div>
+      <h3>Share Experiences</h3>
+      <p>Build memories and leave positive reviews</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stat-box">
+    <h3 id="travelers">0</h3>
+    <p>Active Travelers</p>
+  </div>
+  <div class="stat-box">
+    <h3 id="locals">0</h3>
+    <p>Verified Locals</p>
+  </div>
+  <div class="stat-box">
+    <h3>45</h3>
+    <p>Countries Covered</p>
+  </div>
+  <div class="stat-box">
+    <h3>⭐ 4.9/5</h3>
+    <p>User Rating</p>
+  </div>
+</section>
+</div>
+
+<!-- EXPLORE PAGE -->
+<div id="explore" class="page">
+  <section class="page-header" style="background: linear-gradient(135deg, rgba(30,20,10,0.9), rgba(60,40,20,0.9)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&h=400&fit=crop'); background-size: cover;">
+    <h1>Explore Popular Destinations</h1>
+  </section>
+
+  <section class="destinations-grid">
+    <div class="destination-card no-image" data-destination="kochi">
+      <div class="destination-overlay">
+        <div class="destination-info">
+          <h3>Kochi</h3>
+          <p>🇮🇳 Queen of the Arabian Sea</p>
+          <button class="destination-btn" onclick="showPage('destinations')">Explore Map</button>
+        </div>
+      </div>
+    </div>
+    <div class="destination-card no-image" data-destination="palakkad">
+      <div class="destination-overlay">
+        <div class="destination-info">
+          <h3>Palakkad</h3>
+          <p>🇮🇳 Gateway of Kerala</p>
+          <button class="destination-btn" onclick="showPage('destinations')">Explore Map</button>
+        </div>
+      </div>
+    </div>
+    <div class="destination-card no-image" data-destination="trivandrum">
+      <div class="destination-overlay">
+        <div class="destination-info">
+          <h3>Trivandrum</h3>
+          <p>🇮🇳 God's Own Country's Capital</p>
+          <button class="destination-btn" onclick="showPage('destinations')">Explore Map</button>
+        </div>
+      </div>
+    </div>
+    <div class="destination-card no-image" data-destination="kozhikode">
+      <div class="destination-overlay">
+        <div class="destination-info">
+          <h3>Kozhikode</h3>
+          <p>🇮🇳 Food Paradise</p>
+          <button class="destination-btn" onclick="showPage('destinations')">Explore Map</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SAFETY PAGE -->
+<div id="safety" class="page">
+  <section class="page-header" style="background: linear-gradient(135deg, rgba(30,20,10,0.9), rgba(60,40,20,0.9)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&h=400&fit=crop'); background-size: cover;">
+    <h1>Travel Safety Tips</h1>
+  </section>
+
+  <section class="tips-container">
+    <div class="tip-card">
+      <div class="tip-header">🔒 Personal Security</div>
+      <ul>
+        <li>Keep valuables in a hidden money belt</li>
+        <li>Use hotel safes for documents</li>
+        <li>Travel with copies of important docs</li>
+        <li>Avoid displaying expensive items</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header">🏥 Health & Wellness</div>
+      <ul>
+        <li>Carry travel insurance at all times</li>
+        <li>Stay hydrated and wash hands frequently</li>
+        <li>Know the location of nearest hospital</li>
+        <li>Get necessary vaccinations before travel</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header">🗺️ Navigation & Transport</div>
+      <ul>
+        <li>Download offline maps before travel</li>
+        <li>Use registered taxis or Uber</li>
+        <li>Share your location with trusted ones</li>
+        <li>Avoid traveling alone at night</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header">👥 Social Safety</div>
+      <ul>
+        <li>Meet strangers in public places first</li>
+        <li>Trust your instincts about people</li>
+        <li>Keep emergency contacts saved</li>
+        <li>Verify profiles before connecting</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="daily-tip">
+    <h2>✨ Daily Travel Tip</h2>
+    <p id="tipText"></p>
+    <button class="btn btn-primary" onclick="generateTip()">Get New Tip</button>
+  </section>
+</div>
+
+<!-- DESTINATIONS PAGE -->
+<div id="destinations" class="page">
+  <section class="page-header" style="background: linear-gradient(135deg, rgba(30,20,10,0.9), rgba(60,40,20,0.9)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=400&fit=crop'); background-size: cover;">
+    <h1>Interactive Map</h1>
+    <p>Explore destinations and travel routes</p>
+  </section>
+
+  <section class="map-section">
+    <iframe src="https://maps.google.com/maps?q=world&t=&z=2&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+</div>
+
+<!-- COMPANIONS PAGE -->
+<div id="companions" class="page">
+  <section class="page-header" style="background: linear-gradient(135deg, rgba(30,20,10,0.9), rgba(60,40,20,0.9)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=400&fit=crop'); background-size: cover;">
+    <h1>Travel Companions</h1>
+  </section>
+
+  <section class="filter-section">
+    <select id="filter" class="filter-select" onchange="filterCompanions()">
+      <option value="all">🌟 All</option>
+      <option value="Adventure">🏔️ Adventure</option>
+      <option value="Food">🍜 Food</option>
+      <option value="Culture">🎭 Culture</option>
+      <option value="Nature">🌲 Nature</option>
+    </select>
+  </section>
+
+  <section class="companions-grid">
+    <div class="companion-card" data-type="Adventure">
+      <h3>Aisha Khan</h3>
+      <p class="location">🇮🇳 Kochi, India</p>
+      <p class="interest">Adventure & Trekking</p>
+      <div class="rating">⭐⭐⭐⭐⭐ (250)</div>
+      <button class="btn btn-small" onclick="connectCompanion('Aisha')">Connect</button>
+    </div>
+
+    <div class="companion-card" data-type="Food">
+      <h3>Rahul Singh</h3>
+      <p class="location">🇮🇳 Delhi, India</p>
+      <p class="interest">Food & Culinary Tours</p>
+      <div class="rating">⭐⭐⭐⭐ (180)</div>
+      <button class="btn btn-small" onclick="connectCompanion('Rahul')">Connect</button>
+    </div>
+
+    <div class="companion-card" data-type="Nature">
+      <h3>Maya Patel</h3>
+      <p class="location">🇮🇳 Manali, India</p>
+      <p class="interest">Nature & Photography</p>
+      <div class="rating">⭐⭐⭐⭐⭐ (320)</div>
+      <button class="btn btn-small" onclick="connectCompanion('Maya')">Connect</button>
+    </div>
+
+    <div class="companion-card" data-type="Culture">
+      <h3>Sofia Garcia</h3>
+      <p class="location">🇪🇸 Barcelona, Spain</p>
+      <p class="interest">Cultural Heritage</p>
+      <div class="rating">⭐⭐⭐⭐⭐ (290)</div>
+      <button class="btn btn-small" onclick="connectCompanion('Sofia')">Connect</button>
+    </div>
+
+    <div class="companion-card" data-type="Adventure">
+      <h3>James Wilson</h3>
+      <p class="location">🇺🇸 Colorado, USA</p>
+      <p class="interest">Mountain Climbing</p>
+      <div class="rating">⭐⭐⭐⭐ (210)</div>
+      <button class="btn btn-small" onclick="connectCompanion('James')">Connect</button>
+    </div>
+
+    <div class="companion-card" data-type="Food">
+      <h3>Yuki Tanaka</h3>
+      <p class="location">🇯🇵 Tokyo, Japan</p>
+      <p class="interest">Street Food & Ramen</p>
+      <div class="rating">⭐⭐⭐⭐⭐ (340)</div>
+      <button class="btn btn-small" onclick="connectCompanion('Yuki')">Connect</button>
+    </div>
+  </section>
+</div>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <h2>What Travelers Say</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <p>"Found an amazing local guide who showed me hidden gems! Felt completely safe."</p>
+      <h4>- Emma, Germany</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Best travel experience ever. The community is so welcoming and trustworthy!"</p>
+      <h4>- Carlos, Mexico</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Connected with fellow adventurers and created memories for a lifetime."</p>
+      <h4>- Priya, India</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>About Us</h4>
+      <p>Connecting travelers worldwide for safe, memorable journeys together.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('companions')">Find Companions</a></li>
+        <li><a href="#" onclick="showModal('report')">Report Issue</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: info@travae.com</p>
+      <p>Phone: +1-800-TRAVEL</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Travel Companion. All rights reserved.</p>
+  </div>
+</footer>
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('report')">✕</button>
+    <h2>Report Issue</h2>
+    <form onsubmit="submitReport(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <select required>
+        <option value="">Select Issue Type</option>
+        <option value="Safety Concern">🚨 Safety Concern</option>
+        <option value="Fake Profile">👤 Fake Profile</option>
+        <option value="Inappropriate Behavior">⚠️ Inappropriate Behavior</option>
+      </select>
+      <textarea placeholder="Describe the issue..." rows="5" required></textarea>
+      <button type="submit" class="btn btn-primary">Submit Report</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="modal-content success">
+    <h2>✓ Success!</h2>
+    <p id="successMessage"></p>
+    <button class="btn btn-primary" onclick="closeModal('success')">Close</button>
+  </div>
+</div>
+
+<<!-- Firebase SDKs (compat version) -->
+
+<script type="module">
+  // Firebase App
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAuth, signInAnonymously, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+  // Your Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyAs1-8zALwimu2GceGyNTF73Qorf2KusUA",
+    authDomain: "travel-companion-app-997a5.firebaseapp.com",
+    projectId: "travel-companion-app-997a5",
+    storageBucket: "travel-companion-app-997a5.firebasestorage.app",
+    messagingSenderId: "188321117120",
+    appId: "1:188321117120:web:1742ba746665860adb0e25",
+    measurementId: "G-GVXFZD0S1S"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("🔥 Firebase Connected (Module Version)");
+
+  // Test anonymous login
+  signInAnonymously(auth)
+    .then(() => console.log("Anonymous login works!"))
+    .catch(err => console.log("Error:", err.message));
+
+  // Now your existing script.js code will follow here (we’ll integrate it carefully in Step 3)
+</script>
+<!-- Your JS file -->
+<script src="script.js"></script>
+</body>
+</html>
